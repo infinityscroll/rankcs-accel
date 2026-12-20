@@ -38,6 +38,8 @@ In a paired replay of 600 public 20-model score streams, both solvers made the s
 
 If speed matters more than recovering every exact comparison, the upstream `shortcut` remains cheaper. In an offline top-three stopping comparison the exact method would have saved only 0.33% of scores relative to that shortcut. [Measured times, assumptions and reproduction commands](benchmarks/README.md)
 
+Already using `rcs`? [Check a run without changing its decisions](examples/swe_bench/). On an 11-system SWE-bench Verified panel, both exact methods requested identical cells in 100 shuffled top-three replays. The accelerated ranking loop took 49.4 ms on average versus 395.7 ms for the original. The shortcut took 31.0 ms but requested cells accounting for about 2,950 more historical API calls per order. Those call counts are retrospective estimates.
+
 For another public table, [replay LiveCodeBench](examples/livecodebench/). The two exact solvers agreed at every report across 28 models and 1,055 questions. At ten reports the mean ranking time fell from 19.122 seconds to 0.208 seconds across ten orders on the same machine.
 
 To screen providers when labels are expensive, try [an on-demand speech evaluation](examples/mu_bench/). On Sierra’s public MU-Bench scores, the two exact solvers recovered the same top three in 100 shuffled replays. They requested 3,467 of 19,276 eligible verdicts on average, compared with 3,590 for the shortcut. The example includes a callback for trying your own fixed panel.
