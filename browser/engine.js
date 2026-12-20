@@ -1,7 +1,6 @@
 /*
  * Browser screening for the uniform RankCS test. MIT, see LICENSE and NOTICE.
  * Original statistical method: H. Khosravi and X. Huo, arXiv:2609.32211.
- * Project direction: Jitendra Prajapati. Algorithm implementation: OpenAI Codex.
  * Arrays are row-major. Decisions compare the supplied binary64 wealths.
  */
 function createRankCS() {

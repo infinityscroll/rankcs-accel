@@ -82,4 +82,4 @@ For local development, clone this repository and run `python -m pip install '.[t
 
 ## Credit
 
-Jitendra Prajapati directed the project and requested publication and upstream integration. OpenAI Codex selected the technical problem, designed and implemented the proposed changes, ran the experiments and prepared the text. Hamed Khosravi and Xiaoming Huo developed the original method and [reference implementation](https://github.com/HamedKhosravi99/rank-confidence-sequences-supplement/tree/8977353477c93a29b2947f4560500e26e21061da). No endorsement is implied. [MIT license](LICENSE) · [Attribution](NOTICE)
+Hamed Khosravi and Xiaoming Huo developed the original method and [reference implementation](https://github.com/HamedKhosravi99/rank-confidence-sequences-supplement/tree/8977353477c93a29b2947f4560500e26e21061da). No endorsement is implied. [MIT license](LICENSE) · [Attribution](NOTICE)

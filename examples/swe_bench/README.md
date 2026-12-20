@@ -86,4 +86,4 @@ python run.py --first 102 --orders 2 --pilot
 
 The [main ledger](observed.jsonl) uses seeds 2 through 101 after exploratory seed 1, with execution order reversed on odd seeds. The [pilot ledger](shadow.jsonl) uses 102 and 103 separately. Its extra capture and verification overhead is excluded from the table. The main replay was timed on a shared Apple M4 Max using Python 3.12.9, NumPy 1.26.4 and SciPy 1.15.3. Timings vary. Exact agreement on these inputs does not establish performance on every panel.
 
-Jitendra Prajapati directed the project. OpenAI Codex wrote the pilot, implemented the screening example and performed the evaluation. Hamed Khosravi and Xiaoming Huo developed [Rank Confidence Sequences](https://arxiv.org/abs/2609.32211), including model retirement. The evaluation records are from [SWE-bench Experiments](https://github.com/SWE-bench/experiments).
+Hamed Khosravi and Xiaoming Huo developed [Rank Confidence Sequences](https://arxiv.org/abs/2609.32211), including model retirement. The evaluation records are from [SWE-bench Experiments](https://github.com/SWE-bench/experiments).

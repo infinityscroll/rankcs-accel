@@ -61,4 +61,4 @@ cmp /tmp/rankcs-replay.csv browser/agreement.csv
 
 The final column counts search nodes. Different numerical libraries may change that count. Inspect differences as well as the summary on standard error.
 
-Hamed Khosravi and Xiaoming Huo introduced [Rank Confidence Sequences](https://arxiv.org/abs/2609.32211). The simulated panels derive from the [tinyBenchmarks](https://github.com/felipemaiapolo/tinyBenchmarks) tables via their [supplement](https://github.com/HamedKhosravi99/rank-confidence-sequences-supplement). Jitendra Prajapati directed RankCS Accel. OpenAI Codex developed this implementation, its analysis and tests. These are internal checks. External evaluation is welcome.
+Hamed Khosravi and Xiaoming Huo introduced [Rank Confidence Sequences](https://arxiv.org/abs/2609.32211). The simulated panels derive from the [tinyBenchmarks](https://github.com/felipemaiapolo/tinyBenchmarks) tables via their [supplement](https://github.com/HamedKhosravi99/rank-confidence-sequences-supplement). These are internal checks. External evaluation is welcome.

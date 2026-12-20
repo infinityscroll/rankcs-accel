@@ -8,7 +8,7 @@ The paired experiment follows the public [Algorithm 3 experiments](https://githu
 
 ```sh
 curl -fLO https://github.com/infinityscroll/rankcs-accel/releases/download/v0.1.0/rank-certification.zip
-python -c "import hashlib, pathlib, sys; sys.exit(hashlib.sha256(pathlib.Path('rank-certification.zip').read_bytes()).hexdigest() != '1401f5240b585ae320a72eee7c9e47838c1d44af8ccf695efaa8f9ef43160d03')" &&
+python -c "import hashlib, pathlib, sys; sys.exit(hashlib.sha256(pathlib.Path('rank-certification.zip').read_bytes()).hexdigest() != 'bef0cd92396388189b35aaa1d25ae1490e46c6ac60d71dc2171956b8bf9a2ddf')" &&
 python -m zipfile -e rank-certification.zip study &&
 cd study/rank-certification &&
 python -I verify.py

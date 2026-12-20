@@ -1,3 +1,3 @@
 This is an unofficial research extension. The Rank Confidence Sequences algorithms and the original rcs implementation are by Hamed Khosravi and Xiaoming Huo. The optional rankcs_accel wheel incorporates that implementation, with additions, from https://github.com/HamedKhosravi99/rank-confidence-sequences-supplement at 8977353477c93a29b2947f4560500e26e21061da. The original MIT license is included. No endorsement is implied.
 
-Jitendra Prajapati set the project objective. OpenAI Codex selected this problem, developed the proposed mathematics and software changes, ran the experiments and wrote the text. These materials do not report independent validation or adoption. The MIT license covers the accompanying code. The benchmark score tables are external and are not redistributed.
+These materials do not report independent validation or adoption. The MIT license covers the accompanying code. The benchmark score tables are external and are not redistributed.
