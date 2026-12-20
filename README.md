@@ -38,6 +38,8 @@ For another public table, [replay LiveCodeBench](examples/livecodebench/). The t
 
 To screen providers when labels are expensive, try [an on-demand speech evaluation](examples/mu_bench/). On Sierra’s public MU-Bench scores, the two exact solvers recovered the same top three in 100 shuffled replays. They requested 3,467 of 19,276 eligible verdicts on average, compared with 3,590 for the shortcut. The example includes a callback for trying your own fixed panel.
 
+For very close contests, [check when the top five may never settle](examples/near_ties/). On two specified resampling distributions we bound the chance of ever answering under the default grid. A separate, optional betting rule can resolve smaller gaps. The [offline comparison](examples/near_ties/review.py) also works with the upstream PR alone.
+
 ## Use from Python
 
 This example evaluates a fixed table in random order. A model's first rank interval can narrow as evidence arrives.

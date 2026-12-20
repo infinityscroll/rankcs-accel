@@ -1,0 +1,191 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[letterpaper,left=.91in,right=.91in,top=.94in,bottom=.89in,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\definecolor{ink}{HTML}{102A41}
+\definecolor{sea}{HTML}{006B62}
+\definecolor{muted}{HTML}{415A6B}
+\definecolor{mist}{HTML}{E9F3F1}
+\definecolor{rust}{HTML}{984318}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea,pdftitle={A six-item lead and the chance of ever resolving the top five},pdfauthor={Jitendra Prajapati (project direction) and OpenAI Codex (analysis, implementation and text)}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.4pt}
+\setlength{\abovedisplayskip}{5.2pt}
+\setlength{\belowdisplayskip}{5.2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.045}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea} RANKCS ACCEL \hspace{5pt} / \hspace{5pt} RESEARCH NOTE}
+\fancyhead[R]{\sffamily\small\color{muted} Independent draft \hspace{4pt} / \hspace{4pt} 20 December 2026}
+\fancyfoot[L]{\sffamily\small\color{muted} \href{https://github.com/infinityscroll/rankcs-accel/tree/main/examples/near_ties}{infinityscroll/rankcs-accel} \hspace{5pt} / \hspace{5pt} Near ties}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage\hspace{3pt}/\hspace{3pt}5}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .7pt\hfill}}
+\newcommand{\hd}[1]{{\sffamily\bfseries\fontsize{19.5}{22.5}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\secx}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\micro}[1]{{\sffamily\small\color{muted}#1\par}}
+\newcommand{\boxtext}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\sffamily #1\end{minipage}}\endgroup\par}
+\newcommand{\sline}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\pr}{\mathbb{P}}
+\newcommand{\ex}{\mathbb{E}}
+\newcommand{\rcs}{\href{https://arxiv.org/abs/2609.32211}{Khosravi and Huo}}
+\newcommand{\pace}{\href{https://arxiv.org/abs/2611.37108}{Kuang and Xia}}
+\newcommand{\cc}[1]{\texttt{\small #1}}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{The six-item gap}{results}
+{\sffamily\bfseries\fontsize{22.9}{26.6}\selectfont A six-item lead and the chance of\\ever resolving the top five\par}
+\micro{Jitendra Prajapati directed the project. OpenAI Codex developed the analysis and code, ran the experiments and wrote this note. The results await independent review.}
+\medskip
+How much can another million questions help when two models are nearly tied? In the 20-model MMLU and HellaSwag panels studied here, fifth place leads sixth by six correct answers. The default uniform RankCS test is unlikely to settle the top five even if sampling continues forever. A change in how the test accumulates evidence reverses that conclusion.
+
+\boxtext{\sline{Two probability bounds for the same test of rankings}\\[4pt]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+& \textbf{MMLU} & \textbf{HellaSwag}\\
+Default. Any top-five answer, ever & $\le 2.263\%$ & $\le 4.493\%$\\
+Half reserve. Correct answer by ten million & $\ge 84.68\%$ & $\ge 98.97\%$\\
+\end{tabular*}}
+\micro{The bounds concern repeated independent draws with replacement from each specified table. The lower bound requires a report at ten million if the test is still running. Both use full observation, $\alpha=0.05$ and mathematical exactness. Pages 2--4 give the proofs.}
+\secx{What happened in a paired replay}
+\includegraphics[width=\linewidth]{returns.pdf}
+\micro{Each panel uses 100 simulated streams. Each pair of curves uses the same draws. We report at 122 geometrically spaced looks. Every returned set matched the empirical top five.}
+
+\rcs{} describe how a grid of fixed bets can lose evidence for a close pair. \pace{} report very few answers with the default grid on these panels. We bound the chance of a complete answer while allowing indirect comparisons and every reporting time. We also test a mixture that reserves half its weight for smaller bets.
+
+Changing the solver alone preserves decisions. The new mixture changes them. On five easier panels the reserve required 6--10\% more draws. These replays measure performance under the empirical distributions, without inferring quality on future tasks.
+
+\micro{In Figure 6, Kuang and Xia also improve on the default by changing the betting rule. They report strong results for their own PACE method. Differences in streams and report times preclude a head-to-head comparison with our replay.}
+
+\clearpage
+\pdfbookmark[0]{An upper bound for all reporting times}{bound}
+\hd{Why the default can stay undecided}
+\secx{Two candidate rankings suffice}
+Use the uniform test in \rcs{}, Algorithms 1 and 3, with 20 models and $\alpha=1/20$. For a weak order $W$, let $T(W)$ contain each directed pair $(j,k)$, $j\ne k$, for which $W$ places $j$ no higher than $k$. At a report the test rejects $W$ permanently if the mean of its pair wealths reaches 20. A certified comparison must hold in every survivor.
+
+Number models by decreasing empirical mean, breaking ties by file order. Consider this strict order and a second strict order exchanging positions 5 and 6. While both survive, no single top five is possible. Each order has 190 null directions. Their union has 191. For a bet $\lambda$ and difference $Z=X_j-X_k$, write $C_t=\prod_{s=1}^t(1+\lambda Z_s)$. The default pair wealth averages five such accounts, with $\lambda$ in $\{.03,.06,.12,.25,.5\}$. All are nonnegative. Hence any answer requires, at some time,
+\[
+  \sum_{i\in I} C_{i,t}\ \ge B=20\cdot190\cdot5=19{,}000,
+  \qquad |I|=191\cdot5=955 .
+\]
+Here $I$ includes each account in the union once. This necessary event permits a wrong answer too. No independence across accounts is needed.
+
+\secx{A single supermartingale bounds that event}
+Suppose the table has $a_i$ wins and $b_i$ losses in direction $i$. Choose $r_i>0$ with
+\[
+ a_i(1+\lambda_i)^{r_i}+b_i(1-\lambda_i)^{r_i}\le a_i+b_i. \tag{1}
+\]
+The equal-score rows cancel. Independent row draws imply that $C_{i,t}^{r_i}$ is a nonnegative supermartingale starting at one. For $r_i\ge1$, the tangent to $u^{1/r_i}$ at $u=h_i^{r_i}$, $h_i>0$, gives
+\[
+ x\le d_i+c_i x^{r_i},\qquad
+ d_i=h_i(1-1/r_i),\quad c_i=h_i^{1-r_i}/r_i \quad (x\ge0).
+\]
+Take $D=\lfloor B-\sum_{r_i\ge1}d_i\rfloor>0$. If the required sum crosses $B$, then the following nonnegative supermartingale reaches at least one at that time,
+\[
+ M_t=\sum_{r_i\ge1}\frac{c_i C_{i,t}^{r_i}}{D}
+      +\sum_{r_i<1}\left(\frac{C_{i,t}}{D}\right)^{r_i}.
+\]
+Indeed any fractional-power term with $C_{i,t}\ge D$ suffices. Otherwise each such term dominates $C_{i,t}/D$. The tangent inequalities give the claim. Ville's inequality bounds the probability of ever answering by $M_0$.
+
+\boxtext{For MMLU the boundary pair has 369 wins and 363 losses. HellaSwag has 314 and 308. The five powers below one all belong to this direction. The full sums give $M_0\le0.022626$ and $M_0\le0.044924$, respectively.}
+\clearpage
+\pdfbookmark[0]{What changes with smaller bets}{reserve}
+\hd{How a smaller bet can change the answer}
+For a binary pair, the best constant fraction for long-run log growth in the positive direction is $(a-b)/(a+b)$, when $a>b>0$. At this cutoff it is $6/732$ or $6/622$. Both are well below the smallest default bet of $.03$. A large bet loses too much on each reversed outcome. This is the mechanism in Remark B.3 and Proposition B.4 of \rcs{}.
+
+\secx{Keep half of the original evidence}
+Let $E^0_{jk,t}$ be the old mixture and $C_{jk,t}(\lambda)$ a fixed-bet account. In the replay we use
+\[
+ E^+_{jk,t}=\tfrac12 E^0_{jk,t}
+   +\tfrac1{14}\sum_{\ell=6}^{12}C_{jk,t}(2^{-\ell}). \tag{2}
+\]
+Each null pair still has a unit-start nonnegative supermartingale. Averaging over any order consisting of true nulls preserves that property. The uniform rule therefore keeps the original simultaneous error guarantee. Its new pair wealth is at least half the old wealth on every path. That is a bound on evidence, with no fixed ratio promised for stopping times.
+
+\secx{A sufficient event for a correct top five}
+Fix the strict reference order used on page 2. Ties outside the cutoff can be broken arbitrarily because its 190 null directions all satisfy the mean inequality. If this order survives throughout, any early answer is correct. To force a complete answer by $T=10^7$, it suffices that at time $T$ every pair $j\le5<k$ satisfies
+\[
+ C_{jk,T}(1/128)\ge 106{,}400=14\cdot20\cdot380 . \tag{3}
+\]
+Then $E^+_{jk,T}\ge 7{,}600$. Every weak order putting $j$ no higher than $k$ is rejected, since even an all-tied order has at most 380 directions. The argument uses hypothetical complete score streams through $T$ even if the decision stops earlier.
+
+For rejection of the reference order use page 2 with $B=3{,}800$. Include only that order, and multiply each $c_i,d_i$ by its weight in (2). Here $r_i\ge1$ for every account, so the bound is $\sum_i w_i c_i/(B-\sum_i w_i d_i)$. Page 4 bounds violations of (3).
+
+\begin{center}
+\begin{tabular*}{.965\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Event & MMLU & HellaSwag\\
+\midrule
+Reference order ever rejected & $\le .005271$ & $\le .005945$\\
+Some pair misses (3) at $T$ & $\le .147844$ & $\le .004256$\\
+\textbf{Correct by the budget} & $\boldsymbol{\ge .846885}$ & $\boldsymbol{\ge .989799}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\micro{Subtract the two upper bounds from one. Each entry is rounded outward. These are bounds for the specified mathematical test. A numerical solver that abstains may leave a question open.}
+
+\secx{After the stated budget}
+The optional online example keeps the smallest bet at $u=2^{-12}$ until it can decrease. With past sums $s=\sum Z$ and $v=\sum Z^2$, use $\min(u,\max((1+v)^{-1/2},s/(1+v)))$. This agrees with (2) for $2^{24}$ observations. If $\Delta=\ex Z>0$ and $\rho=\ex Z^2$, the bet converges to $b=\min(u,\Delta/\rho)$. The per-item log growth converges to $\ex\log(1+bZ)>0$ by the strong law, uniform continuity in the bet and $\log(1+x)>x-x^2$ for $0<|x|\le u$. This variant uses full i.i.d. streams.
+
+\clearpage
+\pdfbookmark[0]{Arithmetic and finite-budget verification}{verification}
+\hd{Checking the two probability statements}
+\secx{Integer checks for all reporting times}
+In \cc{bound.py} the exponents are $r_i=m_i/128$ with $1\le m_i\le4096$. We use positive integer tangency points near $64^{1/r_i}$. Approximations propose the parameters only. To bound a rational power $(u/v)^{m/128}$ from above with scale $L=10^{14}$, compute
+\[
+ 1+\left\lfloor\sqrt[128]{\left\lfloor L^{128} u^m/v^m\right\rfloor}\right\rfloor
+\]
+and divide by $L$. Seven integer square roots suffice. The unit and first powers are handled separately. We check (1) using upper bounds on both terms, then bound all the coefficients from above. The default residuals $D$ are 15,868 and 15,991, in table order. The fractional exponents have numerators $(58,93,110,119,123)$ and $(45,86,107,118,123)$.
+
+\secx{A finite calculation for one crossing pair}
+Write $N$ for table size, $a,b$ for the pair counts and $A=106{,}400$. Set $x=T(a/129-b/127)/N$. Since $\ex[1/C_T(1/128)]=(1-x/T)^T$, Markov's inequality bounds the miss probability by $A e^{-x}$. For $x\ge40$ we lower-bound $e^x$ by its degree-48 Taylor sum.
+
+For smaller $x$ use the number of discordances $D_T\sim\mathrm{Bin}(T,(a+b)/N)$. Given $D_T=d$, the wins $V_d$ have distribution $\mathrm{Bin}(d,p)$ for $p=a/(a+b)$. With $g\le\log(129/128)$, $l\ge-\log(127/128)$ and $c\ge\log A$, a sufficient win count is
+\[
+ h_d=\left\lceil\frac{c+dl}{g+l}\right\rceil .
+\]
+We use the first four alternating terms for $g$, the first three positive terms for $l$ plus $128^{-4}/[4(1-1/128)]$, and $c=11.575$. A lower Taylor sum verifies $e^c>A$. Scale by $10^{14}$ and round conservatively.
+
+\secx{Computing the conditional tails}
+Let $Q_d=\pr(V_d\ge h_d)$ and $f_d=\pr(V_d=h_d)$. The threshold stays fixed or rises by one. Conditioning on the next sign gives the respective updates
+\[
+ \begin{array}{ll}
+ h_d=h_{d-1}: & Q_d=Q_{d-1}+(h_d/d)f_d,\quad
+ f_d=f_{d-1}(1-p)d/(d-h_d),\\
+ h_d=h_{d-1}+1: & Q_d=Q_{d-1}-(1-p)f_{d-1},\quad
+ f_d=f_{d-1}pd/h_d .
+ \end{array}
+\]
+\cc{finite.py} rounds the tails down and keeps both bounds on $f_d$. To initialize each binomial, scale its mode to $2^{112}$ and round down at each adjacent mass ratio moving outwards. Each ratio is at most one. For $n$ trials the omitted or rounded weight is at most $n(n+1)$ units in total. Weight the lower tails by lower discordance masses and apply the union bound to all 75 pairs.
+
+\clearpage
+\pdfbookmark[0]{Replay, limitations and sources}{replay}
+\hd{Using the result in a model evaluation}
+\secx{Replay design}
+We use the 395-model Open LLM Leaderboard matrices released with \href{https://proceedings.mlr.press/v235/maia-polo24a.html}{tinyBenchmarks}. MMLU contains 14,042 items and HellaSwag 10,042. For each table select the 20 highest unweighted means with file order breaking ties. Sample common rows independently with replacement. The near-tie setting comes from \pace{}, Section 6.4. We used our own seeds and reporting schedule. We did not rerun PACE.
+
+After a pilot we used seeds 2 through 101. Start at 100 items, then report at $\lceil 1.1t\rceil$, capping the last report at ten million. Between reports we sample multinomial counts of full binary score vectors. With $a,b$ cumulative wins and losses the log account equals $a\log(1+\lambda)+b\log(1-\lambda)$. This preserves the joint law at those reports. Count compression does not recover intermediate reports or support arbitrary adaptive bets.
+
+\secx{An easier comparison can take longer}
+On five binary tables we chose 15 models at rounded, evenly spaced empirical rank quantiles and used a budget of 100,000. Both settings returned the correct top five on all 100 streams per table. The reserve used more questions on average in every case.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Mean draws & ARC-C & GSM8K & HellaSwag & MMLU & WinoGrande\\
+\midrule
+Default & 17,038 & 626 & 30,707 & 32,276 & 13,406\\
+Half reserve & 18,524 & 677 & 33,404 & 35,610 & 14,213\\
+\bottomrule
+\end{tabular*}
+\end{center}
+We chose the expanded grid after examining the public margins. If kept fixed forever it cannot handle every positive gap. For a real study, fix the rule before seeing outcomes. Use the finite-population offset when sampling without replacement. Nothing here changes an official ranking or estimates the quality of new questions.
+
+\secx{Reproduce and check}
+The \href{https://github.com/infinityscroll/rankcs-accel/tree/main/examples/near_ties}{code and records} include both 20-by-20 win matrices. Run \cc{python bound.py} and \cc{python finite.py} with the standard library. The separate \cc{race.py} replay requires NumPy, SciPy, RankCS Accel and the original processed score tables. It checks the input digests.
+
+\micro{[1] H. Khosravi and X. Huo. \href{https://arxiv.org/abs/2609.32211}{Rank Confidence Sequences: Anytime-valid Leaderboards} (2026). Algorithms 1 and 3, Remark B.3 and Proposition B.4.}
+\micro{[2] Q. Kuang and Y. Xia. \href{https://arxiv.org/abs/2611.37108}{Anytime-Valid Model Evaluation with Selective Queries} (2026). Section 6.4, Figure 6 and Appendix C.1.}
+\micro{[3] F. Maia Polo et al. \href{https://proceedings.mlr.press/v235/maia-polo24a.html}{tinyBenchmarks} (ICML 2024). \href{https://github.com/felipemaiapolo/tinyBenchmarks}{Score release}.}
+\micro{[4] S. R. Howard et al. \href{https://arxiv.org/abs/1808.03204}{Time-uniform Chernoff bounds via nonnegative supermartingales} (2020). Ville's maximal inequality.}
+\end{document}
