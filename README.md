@@ -36,6 +36,8 @@ If speed matters more than recovering every exact comparison, the upstream `shor
 
 For another public table, [replay LiveCodeBench](examples/livecodebench/). The two exact solvers agreed at every report across 28 models and 1,055 questions. At ten reports the mean ranking time fell from 19.122 seconds to 0.208 seconds across ten orders on the same machine.
 
+To screen providers when labels are expensive, try [an on-demand speech evaluation](examples/mu_bench/). On Sierra’s public MU-Bench scores, the two exact solvers recovered the same top three in 100 shuffled replays. They requested 3,467 of 19,276 eligible verdicts on average, compared with 3,590 for the shortcut. The example includes a callback for trying your own fixed panel.
+
 ## Use from Python
 
 This example evaluates a fixed table in random order. A model's first rank interval can narrow as evidence arrives.
