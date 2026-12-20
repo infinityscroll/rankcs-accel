@@ -72,7 +72,9 @@ The adapter is for fully observed i.i.d. rows. It aggregates binary rows into wi
 
 On five spread-out 15-model panels every run returned the correct top five under both settings. The reserve used **6.0% to 10.3% more draws** on average. We chose the closer panels and grid after seeing public margins. This research example does not establish a universally better setting. The original package also offers adaptive bets. We make no head-to-head claim against those or PACE.
 
-[recorded.csv](recorded.csv) includes the accelerated and shortcut decisions, summarized by a digest for each run. With the expanded grid the conservative shortcut returned the correct set in 91/100 MMLU and 100/100 HellaSwag runs. [spread.csv](spread.csv) is the sensitivity study. [audit-first5.csv](audit-first5.csv) checks the first five seeds in each near-tie panel under each bet against the original ILP. Across those 20 comparisons there were 2,323 reports, 882,740 matching decisions and no abstentions or failures. The original solver used 6,490 integer programs and the accelerator used zero. The mathematical bounds concern exact arithmetic. Always inspect numerical abstentions in a live evaluation.
+[recorded.csv](recorded.csv) includes the accelerated and shortcut decisions, summarized by a digest for each run. With the expanded grid the conservative shortcut returned the correct set in 91/100 MMLU and 100/100 HellaSwag runs. [spread.csv](spread.csv) is the sensitivity study.
+
+We also reran every near-tie stream with **both exact solvers**. The [first five seeds](audit-first5.csv) ran the original solver first and the [remaining 95](audit-final95.csv) reversed the order. With 100 seeds, two panels and two betting rules, all 400 paired histories matched the separately recorded accelerated results. There were **47,004 reports and 17,861,520 matching directed decisions**, with no failed confidence sets or numerical abstentions. The original solver called the integer program 133,472 times and the accelerator called it zero times. These timings cover solver work only, with unbalanced execution order. Use the [separate 600-stream comparison](../../benchmarks/) for the 16.70× claim. The mathematical bounds concern exact arithmetic. Always inspect numerical abstentions in a live evaluation.
 
 ## Rebuild from the source scores
 
@@ -87,7 +89,8 @@ python auditbound.py "$D"
 python checkfinite.py
 python -m pytest -q test_near_ties.py
 python race.py "$D" paired.csv --orders 100
-python race.py "$D" original.csv --orders 5 --solvers ilp fast
+python race.py "$D" original-first5.csv --orders 5 --solvers ilp fast
+python race.py "$D" original-final95.csv --first 7 --orders 95 --solvers fast ilp
 python spread.py "$D" spread-replay.csv
 ```
 

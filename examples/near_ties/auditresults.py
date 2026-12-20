@@ -40,10 +40,19 @@ def spread(root):
 
 def audit(root):
     all_runs = load(root / "recorded.csv")
-    tested = load(root / "audit-first5.csv")
+    early = load(root / "audit-first5.csv")
+    late = load(root / "audit-final95.csv")
+    if any(not 2 <= key[1] <= 6 for key in early) or any(
+        not 7 <= key[1] <= 101 for key in late
+    ):
+        raise ValueError("unexpected seed in reference replay")
+    tested = {**early, **late}
+    schedule = [100]
+    while schedule[-1] < 10**7:
+        schedule.append(min((11 * schedule[-1] + 9) // 10, 10**7))
     for source, keys, num in [
         (all_runs, ["fast", "shortcut"], 100),
-        (tested, ["fast", "ilp"], 5),
+        (tested, ["fast", "ilp"], 100),
     ]:
         if set(source) != {
             (p, i, g, k)
@@ -56,7 +65,12 @@ def audit(root):
         for row in source.values():
             if (
                 any(int(row[x]) for x in ["failed", "wrong_pair", "unresolved"])
+                or row["returned"] not in ("0", "1")
                 or row["returned"] != row["correct"]
+                or not 1 <= int(row["reports"]) <= len(schedule)
+                or int(row["capped"]) != schedule[int(row["reports"]) - 1]
+                or len(bytes.fromhex(row["history"])) != 32
+                or int(row["integer_solves"]) < 0
                 or (int(row["returned"]) == 0 and int(row["capped"]) != 10**7)
             ):
                 raise ValueError(row)

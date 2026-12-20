@@ -134,3 +134,27 @@ def test_invalid_input_does_not_modify_state():
         with pytest.raises(ValueError):
             a.update(row)
         assert a.t == 0
+
+
+def test_complete_ilp_crosscheck(tmp_path, capsys):
+    from auditresults import audit
+    from shutil import copyfile
+
+    for name in ("recorded.csv", "audit-first5.csv", "audit-final95.csv"):
+        copyfile(Path(__file__).with_name(name), tmp_path / name)
+    audit(tmp_path)
+    assert "matching reports and decisions 47004 17861520" in capsys.readouterr().out
+    # One changed decision digest in the final order must invalidate the replay.
+    path = tmp_path / "audit-final95.csv"
+    rows = list(csv.reader(path.read_text().splitlines()))
+    col = rows[0].index("history")
+    assert rows[-1][col] != "0" * 64
+    rows[-1][col] = "0" * 64
+    with path.open("w", newline="") as stream:
+        csv.writer(stream).writerows(rows)
+    with pytest.raises(ValueError, match="disagreement"):
+        audit(tmp_path)
+    with path.open("w", newline="") as stream:
+        csv.writer(stream).writerows(rows[:-1])
+    with pytest.raises(ValueError, match="incomplete"):
+        audit(tmp_path)
