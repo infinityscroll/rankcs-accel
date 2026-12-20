@@ -4,7 +4,11 @@ Fast exact comparisons for model leaderboards. Given a score for every model on 
 
 This is an unofficial extension of [Rank Confidence Sequences](https://arxiv.org/abs/2609.32211) by Hamed Khosravi and Xiaoming Huo. It adds an optional `fast-ilp` solver for their uniform exact test. If you use their `rcs` package, you can install this alongside it.
 
-[Run a comparison](#compare-on-your-machine) · [Read the algorithm](FILTER.md) · [Reproduce the study](benchmarks/README.md) · [Research draft](benchmarks/rank-certification.pdf)
+[Try it in your browser](https://infinityscroll.github.io/rankcs-accel/) · [Compare in Python](#compare-on-your-machine) · [Read the algorithm](FILTER.md) · [Reproduce the study](benchmarks/README.md) · [Research draft](benchmarks/rank-certification.pdf)
+
+## Try your own table without installing anything
+
+[Open the ranking lab](https://infinityscroll.github.io/rankcs-accel/) and choose **Open CSV**, or explore MMLU and HellaSwag. The browser runs locally, with no score uploads. Compare the exact test with the shortcut, inspect any report, and [verify the entire run in Python](browser/#verify-the-results-locally). For hard cases the browser flags unfinished searches. The 16.70× timing below is for Python.
 
 ## Compare on your machine
 
@@ -68,7 +72,7 @@ Choose the model panel, scoring rule, random order and error level before examin
 
 ## Help test it
 
-If a run informs a real evaluation, a [short independent report](https://github.com/infinityscroll/rankcs-accel/issues/new) with the version, table dimensions, decision agreement and whether the result changed your workflow would be useful. Slower cases and disagreements are especially helpful. Share only information you can disclose. There is no telemetry.
+If a run informs a real evaluation, a [short independent report](https://github.com/infinityscroll/rankcs-accel/issues/new?template=field-report.md) with the version, table dimensions, decision agreement and whether the result changed your workflow would be useful. Slower cases and disagreements are especially helpful. Share only information you can disclose. There is no telemetry.
 
 For local development, clone this repository and run `python -m pip install '.[test]'` followed by `python -m pytest -q`.
 
