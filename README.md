@@ -34,6 +34,8 @@ In a paired replay of 600 public 20-model score streams, both solvers made the s
 
 If speed matters more than recovering every exact comparison, the upstream `shortcut` remains cheaper. In an offline top-three stopping comparison the exact method would have saved only 0.33% of scores relative to that shortcut. [Measured times, assumptions and reproduction commands](benchmarks/README.md)
 
+For another public table, [replay LiveCodeBench](examples/livecodebench/). The two exact solvers agreed at every report across 28 models and 1,055 questions. At ten reports the mean ranking time fell from 19.122 seconds to 0.208 seconds across ten orders on the same machine.
+
 ## Use from Python
 
 This example evaluates a fixed table in random order. A model's first rank interval can narrow as evidence arrives.

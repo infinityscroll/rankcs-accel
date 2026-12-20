@@ -1,0 +1,55 @@
+{
+  "protocol": "fixed, mixture, no retirement",
+  "items": 1055,
+  "models": 28,
+  "seed": 8,
+  "alpha": 0.05,
+  "looks": 10,
+  "decisions_per_run": 7560,
+  "shared_update_seconds": 0.16389566601719707,
+  "runs": [
+    {
+      "ilp": {
+        "solver_seconds": 19.806225583015475,
+        "ilp_solves": 276,
+        "unresolved": 0,
+        "failed": false
+      },
+      "fast-ilp": {
+        "solver_seconds": 0.040161959012039006,
+        "ilp_solves": 0,
+        "unresolved": 0,
+        "failed": false
+      },
+      "mismatches": 0,
+      "first_different_item_count": null,
+      "speedup_including_updates": 97.86510671273118
+    },
+    {
+      "fast-ilp": {
+        "solver_seconds": 0.04028425001888536,
+        "ilp_solves": 0,
+        "unresolved": 0,
+        "failed": false
+      },
+      "ilp": {
+        "solver_seconds": 19.622355917003006,
+        "ilp_solves": 276,
+        "unresolved": 0,
+        "failed": false
+      },
+      "mismatches": 0,
+      "first_different_item_count": null,
+      "speedup_including_updates": 96.90596395153577
+    }
+  ],
+  "status": "match",
+  "versions": {
+    "python": "3.12.9",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3"
+  },
+  "source": "https://raw.githubusercontent.com/LiveCodeBench/livecodebench.github.io/f186ab5041d6b768733b8ae8145151c867942134/build/performances_generation.json",
+  "source_sha256": "17f9a1d69e3f6290fc8b967a4dd13fbb46e34dd05716fdee793780a1cfadd0c1",
+  "source_revision": "f186ab5041d6b768733b8ae8145151c867942134"
+}
