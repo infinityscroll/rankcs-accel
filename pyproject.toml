@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rankcs-accel"
+version = "0.1.0"
+description = "Optional exact comparison screening and offline mixture paths for RankCS"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE","NOTICE"]
+readme = "README.md"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.urls]
+Repository = "https://github.com/infinityscroll/rankcs-accel"
+Issues = "https://github.com/infinityscroll/rankcs-accel/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+rankcs-check = "rankcs_accel.check:main"
+rankcs-accel = "rankcs_accel.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rankcs_accel*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
