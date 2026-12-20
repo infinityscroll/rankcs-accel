@@ -4,11 +4,13 @@ Fast exact comparisons for model leaderboards. Given a score for every model on 
 
 This is an unofficial extension of [Rank Confidence Sequences](https://arxiv.org/abs/2609.32211) by Hamed Khosravi and Xiaoming Huo. It adds an optional `fast-ilp` solver for their uniform exact test. If you use their `rcs` package, you can install this alongside it.
 
-[Try it in your browser](https://infinityscroll.github.io/rankcs-accel/) · [Compare in Python](#compare-on-your-machine) · [Read the algorithm](FILTER.md) · [Reproduce the study](benchmarks/README.md) · [Research draft](benchmarks/rank-certification.pdf)
+[Run in Colab](https://colab.research.google.com/github/infinityscroll/rankcs-accel/blob/main/notebooks/rankcs-accel.ipynb) · [Hugging Face demo](https://huggingface.co/spaces/01ij/rankcs-accel) · [Read the algorithm](FILTER.md) · [Reproduce the study](benchmarks/README.md) · [Research draft](benchmarks/rank-certification.pdf)
 
 ## Try your own table without installing anything
 
 [Open the ranking lab](https://infinityscroll.github.io/rankcs-accel/) and choose **Open CSV**, or explore MMLU and HellaSwag. The browser runs locally, with no score uploads. Compare the exact test with the shortcut, inspect any report, and [verify the entire run in Python](browser/#verify-the-results-locally). For hard cases the browser flags unfinished searches. The 16.70× timing below is for Python.
+
+For the released Python solvers, [run this notebook in Colab](https://colab.research.google.com/github/infinityscroll/rankcs-accel/blob/main/notebooks/rankcs-accel.ipynb) or [inspect the cells first](notebooks/rankcs-accel.ipynb). It checks every direction on a simulated panel and counts the requests each method would have made in a SWE-bench Verified replay. Only public inputs are needed.
 
 ## Compare on your machine
 
